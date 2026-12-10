@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "GameDev XP API (Moodle REST)",
+    "description": "Chamadas do serviço externo 'GameDev XP API' (shortname gamedevxp_api). Defina a variável token com o conteúdo de moodledata/gamedevxp_ws_token.txt (veja o README).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8090" },
+    { "key": "token", "value": "" },
+    { "key": "courseid", "value": "2" },
+    { "key": "userid", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Buscar curso pelo shortname",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webservice/rest/server.php",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "wstoken", "value": "{{token}}" },
+            { "key": "wsfunction", "value": "core_course_get_courses_by_field" },
+            { "key": "moodlewsrestformat", "value": "json" },
+            { "key": "field", "value": "shortname" },
+            { "key": "value", "value": "INTROGAMES" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test('curso encontrado', () => pm.expect(body.courses).to.have.lengthOf(1));",
+              "pm.collectionVariables.set('courseid', body.courses[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ranking de XP da turma",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webservice/rest/server.php",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "wstoken", "value": "{{token}}" },
+            { "key": "wsfunction", "value": "block_gamedevxp_get_course_ranking" },
+            { "key": "moodlewsrestformat", "value": "json" },
+            { "key": "courseid", "value": "{{courseid}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test('sem exceção', () => pm.expect(body.exception).to.be.undefined);",
+              "pm.test('ranking ordenado por XP', () => {",
+              "  const xp = body.players.map(p => p.xp);",
+              "  pm.expect(xp).to.eql([...xp].sort((a, b) => b - a));",
+              "});",
+              "pm.collectionVariables.set('userid', body.players[0].userid);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Indicadores de um jogador",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webservice/rest/server.php",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "wstoken", "value": "{{token}}" },
+            { "key": "wsfunction", "value": "block_gamedevxp_get_player_stats" },
+            { "key": "moodlewsrestformat", "value": "json" },
+            { "key": "courseid", "value": "{{courseid}}" },
+            { "key": "userid", "value": "{{userid}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.test('sem exceção', () => pm.expect(body.exception).to.be.undefined);",
+              "pm.test('tem XP, nível e seções', () => {",
+              "  pm.expect(body.xp).to.be.a('number');",
+              "  pm.expect(body.level).to.be.at.least(1);",
+              "  pm.expect(body.sections).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

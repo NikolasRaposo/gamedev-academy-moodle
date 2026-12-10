@@ -1,0 +1,342 @@
+// GameDev Academy: theme rules applied after Boost.
+
+// Pixel-grid background used by the hero and the login page.
+@mixin gda-pixel-grid($alpha: .07) {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, $alpha) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, $alpha) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+// "Arcade button" press effect.
+@mixin gda-pixel-shadow($color: $gda-night) {
+    box-shadow: 4px 4px 0 $color;
+    transition: transform .08s ease, box-shadow .08s ease;
+
+    &:hover,
+    &:focus {
+        transform: translate(-1px, -1px);
+        box-shadow: 5px 5px 0 $color;
+    }
+
+    &:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 $color;
+    }
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+    letter-spacing: -.01em;
+}
+
+// Top navigation: dark "night" bar with neon underline.
+.navbar.fixed-top {
+    background: $gda-night !important;
+    border-bottom: 3px solid $gda-primary;
+
+    .navbar-brand,
+    .nav-link,
+    .usermenu .login a,
+    .btn-open,
+    .popover-region-toggle .icon,
+    .usermenu .dropdown-toggle,
+    .langmenu .dropdown-toggle,
+    .langmenu .btn,
+    .editmode-switch-form label {
+        color: #fff !important;
+    }
+
+    .primary-navigation .navigation .nav-link {
+        border-bottom-color: transparent;
+
+        &.active {
+            border-bottom-color: $gda-xp;
+        }
+    }
+
+    .navbar-brand .logo {
+        max-height: 34px;
+    }
+
+    .icon {
+        color: rgba(255, 255, 255, .85);
+    }
+}
+
+// Buttons.
+.btn-primary {
+    @include gda-pixel-shadow();
+    font-weight: 600;
+}
+
+.btn-outline-primary,
+.btn-secondary {
+    font-weight: 600;
+}
+
+// Cards and course boxes get a "game cartridge" look.
+.card {
+    border: 1px solid rgba($gda-night, .08);
+    border-radius: $border-radius-lg;
+}
+
+.dashboard-card,
+.coursebox {
+    transition: transform .15s ease, box-shadow .15s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba($gda-night, .12);
+    }
+}
+
+.dashboard-card .card-img,
+.dashboard-card .card-img-top {
+    border-top-left-radius: $border-radius-lg;
+    border-top-right-radius: $border-radius-lg;
+}
+
+// Course page: section titles look like "levels".
+.course-content .sectionname,
+.course-section .sectionname {
+    font-family: $headings-font-family;
+    font-weight: 700;
+}
+
+.progress-bar {
+    background-color: $gda-primary;
+}
+
+// Front page course list as a grid of "cartridges" (image on top).
+.frontpage-course-list-all,
+.frontpage-course-list-enrolled {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+
+    .coursebox {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba($gda-night, .08);
+        border-radius: $border-radius-lg;
+        background: #fff;
+    }
+
+    .coursebox .info {
+        order: 2;
+        padding: .9rem 1rem 0;
+    }
+
+    .coursebox .coursename {
+        font-family: $headings-font-family;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .coursebox .content {
+        display: contents;
+    }
+
+    .coursebox .content > .d-flex {
+        display: contents !important;
+    }
+
+    .coursebox .courseimage {
+        order: 1;
+        width: 100%;
+        max-width: none;
+        margin: 0 !important;
+        background: $gda-night;
+
+        img {
+            width: 100% !important;
+            max-width: none !important;
+            height: 140px !important;
+            max-height: none !important;
+            object-fit: cover;
+        }
+    }
+
+    .coursebox .flex-grow-1 {
+        order: 3;
+        padding: .25rem 1rem 1rem;
+        font-size: .9rem;
+    }
+}
+
+// The hero already shows the school name: keep the default page title only for screen readers.
+.pagelayout-frontpage #page-header .page-header-headings {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+// Front page hero.
+.gda-hero {
+    @include gda-pixel-grid();
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    padding: 3rem 2.5rem;
+    border-radius: $border-radius-lg;
+    color: #fff;
+    background-color: $gda-night;
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($gda-primary, .65), transparent 70%);
+        pointer-events: none;
+    }
+
+    .gda-hero-kicker {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: .2rem .6rem;
+        border: 2px solid $gda-xp;
+        border-radius: $border-radius-sm;
+        color: $gda-xp;
+        font-family: $headings-font-family;
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .gda-hero-title {
+        max-width: 18ch;
+        margin-bottom: .75rem;
+        color: #fff;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.05;
+    }
+
+    .gda-hero-subtitle {
+        max-width: 52ch;
+        margin-bottom: 1.75rem;
+        color: rgba(255, 255, 255, .82);
+        font-size: 1.1rem;
+    }
+
+    .gda-hero-actions .btn {
+        margin: 0 .5rem .5rem 0;
+    }
+
+    .btn-light {
+        @include gda-pixel-shadow($gda-primary);
+        font-weight: 600;
+    }
+}
+
+.gda-tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: .75rem;
+    margin-top: 2rem;
+}
+
+.gda-track {
+    position: relative;
+    z-index: 1;
+    padding: .9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: $border-radius;
+    background: rgba(255, 255, 255, .06);
+
+    .gda-track-icon {
+        display: block;
+        margin-bottom: .35rem;
+        color: $gda-xp;
+        font-size: 1.3rem;
+    }
+
+    strong {
+        display: block;
+        font-family: $headings-font-family;
+    }
+
+    span {
+        color: rgba(255, 255, 255, .7);
+        font-size: .85rem;
+    }
+}
+
+// Login page.
+.pagelayout-login .login-layout-right {
+    @include gda-pixel-grid(.05);
+    background-color: $gda-night !important;
+}
+
+.pagelayout-login .login-layout-left-content {
+    border: 2px solid rgba($gda-xp, .6);
+    background: rgba($gda-night, .82) !important;
+    box-shadow: 6px 6px 0 $gda-primary;
+}
+
+// The core caption describes Moodle's default photo; this theme ships its own pixel art.
+.pagelayout-login .login-layout-left::after {
+    content: none !important;
+}
+
+// Primary navigation pills (Moodle 5.x design system) on the dark bar.
+.navbar.fixed-top .mds-nav-pill {
+    color: rgba(255, 255, 255, .85) !important;
+
+    &:hover,
+    &:focus {
+        color: #fff !important;
+        background-color: rgba(255, 255, 255, .1);
+    }
+
+    &.active,
+    &.mds-nav-pill--selected,
+    &.mds-nav-pill--selected:visited,
+    &[aria-current="true"] {
+        color: $gda-night !important;
+        background-color: $gda-xp !important;
+    }
+}
+
+// Edit mode switch label on the dark bar.
+.navbar.fixed-top .mds-switch,
+.navbar.fixed-top .mds-switch label,
+.navbar.fixed-top .mds-switch span {
+    color: #fff !important;
+}
+
+// Hamburger and drawer toggles stay visible on the dark bar (mobile).
+.navbar.fixed-top .btn,
+.navbar.fixed-top .navbar-toggler,
+.navbar.fixed-top .btn .icon {
+    color: #fff !important;
+}
+
+// O ícone do menu do celular é uma imagem SVG escura do Bootstrap: inverte para ficar branco no fundo noturno.
+.navbar.fixed-top .navbar-toggler-icon {
+    filter: invert(1) brightness(2);
+}
+
+.pagelayout-login .login-container {
+    padding: 2.5rem 2rem;
+    border-top: 6px solid $gda-primary;
+    border-radius: $border-radius-lg;
+    background: #fff;
+    color: $body-color;
+    box-shadow: 8px 8px 0 rgba($gda-primary, .45);
+}
+
+@include media-breakpoint-down(md) {
+    .gda-hero {
+        padding: 2rem 1.25rem;
+    }
+}

@@ -1,0 +1,113 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_gamedevxp/player
+
+    Player card shown to students.
+
+    Example context (json):
+    {
+        "level": 2, "title": "Apprentice", "xp": 420, "xpinlevel": 120, "xptonext": 180, "levelpercent": 40,
+        "progress": 45, "completed": 5, "total": 11, "badges": 1, "badgesurl": "#",
+        "sections": [{"name": "Game design basics", "completed": 3, "total": 3, "percent": 100}],
+        "haspending": true,
+        "pending": [{"name": "Pong clone", "url": "#", "duedateformatted": "12/12/26, 23:59", "overdue": false}],
+        "unlockedcount": 2, "achievementcount": 5,
+        "achievements": [{"key": "firstquest", "icon": "fa-flag-checkered", "name": "First quest",
+            "description": "Complete an activity", "unlocked": true}],
+        "ranking": [{"position": 1, "fullname": "Ana", "xp": 600, "level": 3, "isme": false}]
+    }
+}}
+<div class="block-gamedevxp-player">
+    <div class="gdxp-header">
+        <div class="gdxp-level" aria-hidden="true">
+            <small>{{#str}} levelshort, block_gamedevxp {{/str}}</small>
+            <span>{{level}}</span>
+        </div>
+        <div class="gdxp-header-text">
+            <strong class="gdxp-title">{{title}}</strong>
+            <span class="gdxp-xp">{{#str}} xptotal, block_gamedevxp, {{xp}} {{/str}}</span>
+        </div>
+    </div>
+
+    <div class="gdxp-bar gdxp-bar-xp" role="progressbar" aria-valuenow="{{levelpercent}}" aria-valuemin="0" aria-valuemax="100"
+        aria-label="{{#str}} levelprogress, block_gamedevxp, {{level}} {{/str}}">
+        <div style="width: {{levelpercent}}%"></div>
+    </div>
+    <p class="gdxp-caption">{{#str}} xptonext, block_gamedevxp, {{xptonext}} {{/str}}</p>
+
+    <h6 class="gdxp-heading">{{#str}} courseprogress, block_gamedevxp {{/str}}
+        <span class="gdxp-heading-value">{{progress}}% · {{completed}}/{{total}}</span>
+    </h6>
+    <ul class="gdxp-sections list-unstyled">
+        {{#sections}}
+            <li>
+                <div class="gdxp-section-name">
+                    <span>{{name}}</span>
+                    <span class="gdxp-section-count">{{completed}}/{{total}}</span>
+                </div>
+                <div class="gdxp-bar" role="progressbar" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"
+                    aria-label="{{name}}">
+                    <div style="width: {{percent}}%"></div>
+                </div>
+            </li>
+        {{/sections}}
+    </ul>
+
+    <h6 class="gdxp-heading">{{#str}} pendingtitle, block_gamedevxp {{/str}}</h6>
+    {{#haspending}}
+        <ul class="gdxp-pending list-unstyled">
+            {{#pending}}
+                <li>
+                    <a href="{{url}}">{{name}}</a>
+                    <span class="badge {{#overdue}}bg-danger{{/overdue}}{{^overdue}}bg-secondary{{/overdue}}">
+                        {{#overdue}}{{#str}} overdue, block_gamedevxp {{/str}} · {{/overdue}}{{duedateformatted}}
+                    </span>
+                </li>
+            {{/pending}}
+        </ul>
+    {{/haspending}}
+    {{^haspending}}
+        <p class="gdxp-caption">{{#str}} nopending, block_gamedevxp {{/str}}</p>
+    {{/haspending}}
+
+    <h6 class="gdxp-heading">{{#str}} achievements, block_gamedevxp {{/str}}
+        <span class="gdxp-heading-value">{{unlockedcount}}/{{achievementcount}}</span>
+    </h6>
+    <ul class="gdxp-achievements list-unstyled">
+        {{#achievements}}
+            <li class="{{#unlocked}}is-unlocked{{/unlocked}}{{^unlocked}}is-locked{{/unlocked}}" title="{{name}}: {{description}}">
+                <i class="fa-solid {{icon}}" aria-hidden="true"></i>
+                <span class="visually-hidden">{{name}}{{^unlocked}} ({{#str}} locked, block_gamedevxp {{/str}}){{/unlocked}}</span>
+            </li>
+        {{/achievements}}
+    </ul>
+    <p class="gdxp-caption"><a href="{{badgesurl}}">{{#str}} badgesearned, block_gamedevxp, {{badges}} {{/str}}</a></p>
+
+    {{#hasranking}}
+        <h6 class="gdxp-heading">{{#str}} ranking, block_gamedevxp {{/str}}</h6>
+        <ol class="gdxp-ranking list-unstyled">
+            {{#ranking}}
+                <li class="{{#isme}}is-me{{/isme}}">
+                    <span class="gdxp-position">{{position}}</span>
+                    <span class="gdxp-name">{{fullname}}</span>
+                    <span class="gdxp-points">{{xp}} XP</span>
+                </li>
+            {{/ranking}}
+        </ol>
+    {{/hasranking}}
+</div>

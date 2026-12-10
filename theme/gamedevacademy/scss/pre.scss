@@ -1,0 +1,28 @@
+// GameDev Academy: variables injected before Boost/Bootstrap.
+// Values typed in the theme settings are appended after this file and win.
+
+// Palette ("arcade" night + neon accents).
+$gda-night: #15132b;
+$gda-night-2: #232046;
+$gda-primary: #6d28d9;
+$gda-accent: #0e7490;
+$gda-xp: #f59e0b;
+$gda-success: #15803d;
+$gda-surface: #f6f5fb;
+
+$primary: $gda-primary;
+$info: $gda-accent;
+$success: $gda-success;
+$warning: $gda-xp;
+$body-bg: $gda-surface;
+$body-color: #1f1d36;
+
+// Typography (fonts loaded by the renderer from Google Fonts).
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+$headings-font-weight: 700;
+
+// Shapes.
+$border-radius: .6rem;
+$border-radius-lg: .9rem;
+$border-radius-sm: .4rem;

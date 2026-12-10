@@ -1,0 +1,225 @@
+/* GameDev XP block. Colours fall back to neutral values outside the GameDev Academy theme. */
+.block_gamedevxp {
+    --gdxp-primary: var(--bs-primary, #6d28d9);
+    --gdxp-xp: #f59e0b;
+    --gdxp-night: #15132b;
+    --gdxp-track: rgba(21, 19, 43, .1);
+}
+
+.block_gamedevxp .gdxp-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .6rem;
+}
+
+.block_gamedevxp .gdxp-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 3.4rem;
+    height: 3.4rem;
+    border-radius: .6rem;
+    background: var(--gdxp-night);
+    box-shadow: 3px 3px 0 var(--gdxp-primary);
+    color: var(--gdxp-xp);
+    line-height: 1;
+}
+
+.block_gamedevxp .gdxp-level small {
+    font-size: .6rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.block_gamedevxp .gdxp-level span {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.block_gamedevxp .gdxp-title {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.block_gamedevxp .gdxp-xp,
+.block_gamedevxp .gdxp-caption {
+    color: #5b5873;
+    font-size: .8rem;
+}
+
+.block_gamedevxp .gdxp-caption {
+    margin: .3rem 0 .8rem;
+}
+
+.block_gamedevxp .gdxp-bar,
+.gdxp-report .gdxp-bar {
+    overflow: hidden;
+    height: .5rem;
+    border-radius: 1rem;
+    background: var(--gdxp-track, rgba(21, 19, 43, .1));
+}
+
+.gdxp-report .gdxp-bar {
+    display: inline-block;
+    width: 8rem;
+    margin-right: .5rem;
+    vertical-align: middle;
+}
+
+.block_gamedevxp .gdxp-bar > div,
+.gdxp-report .gdxp-bar > div {
+    height: 100%;
+    border-radius: 1rem;
+    background: var(--gdxp-primary, #6d28d9);
+}
+
+.block_gamedevxp .gdxp-bar-xp {
+    height: .7rem;
+}
+
+.block_gamedevxp .gdxp-bar-xp > div {
+    background: linear-gradient(90deg, var(--gdxp-xp), #fbbf24);
+}
+
+.block_gamedevxp .gdxp-heading {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0 .5rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.block_gamedevxp .gdxp-heading-value {
+    color: var(--gdxp-primary);
+}
+
+.block_gamedevxp .gdxp-sections li {
+    margin-bottom: .55rem;
+}
+
+.block_gamedevxp .gdxp-section-name {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: .85rem;
+}
+
+.block_gamedevxp .gdxp-section-count {
+    color: #5b5873;
+    white-space: nowrap;
+}
+
+.block_gamedevxp .gdxp-pending li,
+.block_gamedevxp .gdxp-atrisk li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem;
+    padding: .35rem 0;
+    border-bottom: 1px dashed var(--gdxp-track);
+    font-size: .85rem;
+}
+
+.block_gamedevxp .gdxp-achievements {
+    display: flex;
+    gap: .4rem;
+    margin: 0;
+}
+
+.block_gamedevxp .gdxp-achievements li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: .5rem;
+    font-size: 1rem;
+}
+
+.block_gamedevxp .gdxp-achievements .is-unlocked {
+    background: var(--gdxp-night);
+    color: var(--gdxp-xp);
+    box-shadow: 2px 2px 0 var(--gdxp-primary);
+}
+
+.block_gamedevxp .gdxp-achievements .is-locked {
+    border: 2px dashed var(--gdxp-track);
+    color: rgba(21, 19, 43, .25);
+}
+
+.block_gamedevxp .gdxp-ranking li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .4rem;
+    border-radius: .4rem;
+    font-size: .85rem;
+}
+
+.block_gamedevxp .gdxp-ranking li.is-me {
+    background: rgba(245, 158, 11, .15);
+    font-weight: 600;
+}
+
+.block_gamedevxp .gdxp-position {
+    flex: 0 0 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--gdxp-night);
+    color: #fff;
+    font-size: .75rem;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.block_gamedevxp .gdxp-ranking li:first-child .gdxp-position {
+    background: var(--gdxp-xp);
+    color: var(--gdxp-night);
+}
+
+.block_gamedevxp .gdxp-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.block_gamedevxp .gdxp-points {
+    color: #5b5873;
+    white-space: nowrap;
+}
+
+.block_gamedevxp .gdxp-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+}
+
+.block_gamedevxp .gdxp-kpi {
+    display: flex;
+    flex-direction: column;
+    padding: .6rem;
+    border-radius: .6rem;
+    background: var(--gdxp-night);
+    color: #fff;
+}
+
+.block_gamedevxp .gdxp-kpi.is-alert {
+    background: #b91c1c;
+}
+
+.block_gamedevxp .gdxp-kpi-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.block_gamedevxp .gdxp-kpi-label {
+    color: rgba(255, 255, 255, .75);
+    font-size: .72rem;
+}

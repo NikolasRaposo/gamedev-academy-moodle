@@ -1,0 +1,75 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_gamedevxp/teacher
+
+    Class overview shown to teachers and managers.
+
+    Example context (json):
+    {
+        "players": 4, "averageprogress": 52, "averagexp": 410, "atriskcount": 1, "hasatrisk": true,
+        "atrisk": [{"fullname": "Bruno", "progress": 10, "overdue": 1}],
+        "ranking": [{"position": 1, "fullname": "Ana", "xp": 600, "level": 3, "progress": 90}],
+        "reporturl": "#"
+    }
+}}
+<div class="block-gamedevxp-teacher">
+    <div class="gdxp-kpis">
+        <div class="gdxp-kpi">
+            <span class="gdxp-kpi-value">{{players}}</span>
+            <span class="gdxp-kpi-label">{{#str}} kpiplayers, block_gamedevxp {{/str}}</span>
+        </div>
+        <div class="gdxp-kpi">
+            <span class="gdxp-kpi-value">{{averageprogress}}%</span>
+            <span class="gdxp-kpi-label">{{#str}} kpiprogress, block_gamedevxp {{/str}}</span>
+        </div>
+        <div class="gdxp-kpi">
+            <span class="gdxp-kpi-value">{{averagexp}}</span>
+            <span class="gdxp-kpi-label">{{#str}} kpixp, block_gamedevxp {{/str}}</span>
+        </div>
+        <div class="gdxp-kpi {{#hasatrisk}}is-alert{{/hasatrisk}}">
+            <span class="gdxp-kpi-value">{{atriskcount}}</span>
+            <span class="gdxp-kpi-label">{{#str}} kpiatrisk, block_gamedevxp {{/str}}</span>
+        </div>
+    </div>
+
+    {{#hasatrisk}}
+        <h6 class="gdxp-heading">{{#str}} atrisktitle, block_gamedevxp {{/str}}</h6>
+        <ul class="gdxp-atrisk list-unstyled">
+            {{#atrisk}}
+                <li>
+                    <span class="gdxp-name">{{fullname}}</span>
+                    <span class="badge bg-warning text-dark">{{progress}}%</span>
+                    {{#overdue}}<span class="badge bg-danger">{{#str}} overduecount, block_gamedevxp, {{overdue}} {{/str}}</span>{{/overdue}}
+                </li>
+            {{/atrisk}}
+        </ul>
+    {{/hasatrisk}}
+
+    <h6 class="gdxp-heading">{{#str}} ranking, block_gamedevxp {{/str}}</h6>
+    <ol class="gdxp-ranking list-unstyled">
+        {{#ranking}}
+            <li>
+                <span class="gdxp-position">{{position}}</span>
+                <span class="gdxp-name">{{fullname}}</span>
+                <span class="gdxp-points">{{xp}} XP · {{progress}}%</span>
+            </li>
+        {{/ranking}}
+    </ol>
+
+    <a class="btn btn-primary btn-sm w-100 mt-2" href="{{reporturl}}">{{#str}} fullreport, block_gamedevxp {{/str}}</a>
+</div>
